@@ -1,19 +1,52 @@
 {
-    "config": {
-      "step": {
-        "user": {
-          "data": {
-
-          },
-          "description": ""
-        }
+  "config": {
+    "step": {
+      "user": {
+        "title": "Openvfd Setting",
+        "description": "Confirm to set up Wgi Openvfd integration.",
+        "data": {}
+      }
+    },
+    "error": {},
+    "abort": {
+      "single_instance_allowed": "Only a single configuration is allowed.",
+      "not_found_integration_config": "Integration config not found."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Openvfd Setting",
+        "description": "",
+        "data": {}
+      }
+    },
+    "error": {},
+    "abort": {
+      "not_in_use": "Please configure options in YAML.",
+      "setting_success": "Settings saved.",
+      "not_found_integration_config": "Integration config not found."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "zone_name": {
+        "name": "Time Zone"
+      }
+    },
+    "switch": {
+      "openvfd_server_control": {
+        "name": "OpenVFD Launch on Boot"
       },
-      "error": {
-        "cannot_connect": "[%key:common::config_flow::error::cannot_connect%]"
-      },
-      "abort": {
-        "already_configured": "[%key:common::config_flow::abort::already_configured_device%]",
+      "openvfd_server_state_action": {
+        "name": "Service State Toggle"
+      }
+    },
+    "button": {
+      "openvfd_server_restart": {
+        "name": "Restart Service"
       }
     }
-
-  }
+  },
+  "title": "Wgi Openvfd"
+}

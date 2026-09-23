@@ -131,6 +131,7 @@ class EntityFactory(Generic[T, E]):
                 icon=entity_info.get('icon'),
                 has_entity_name=True,
                 name=entity_info.get('name'),
+                translation_key=entity_info.get('translation_key'),
                 unit_of_measurement=entity_info.get('unit_of_measurement'),
             )
         except Exception as e:

@@ -2,19 +2,51 @@
   "config": {
     "step": {
       "user": {
-        "title": "Openvfd setting",
-        "description": "",
-        "data": {
-        }
+        "title": "Openvfd Setting",
+        "description": "Confirm to set up Wgi Openvfd integration.",
+        "data": {}
       }
     },
-    "error": {
-    },
+    "error": {},
     "abort": {
       "single_instance_allowed": "Only a single configuration is allowed.",
-      "Not found integration config": "Not found integration config."
+      "not_found_integration_config": "Integration config not found."
     }
   },
-  "title": "Openvfd setting"
-
+  "options": {
+    "step": {
+      "init": {
+        "title": "Openvfd Setting",
+        "description": "",
+        "data": {}
+      }
+    },
+    "error": {},
+    "abort": {
+      "not_in_use": "Please configure options in YAML.",
+      "setting_success": "Settings saved.",
+      "not_found_integration_config": "Integration config not found."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "zone_name": {
+        "name": "Time Zone"
+      }
+    },
+    "switch": {
+      "openvfd_server_control": {
+        "name": "OpenVFD Launch on Boot"
+      },
+      "openvfd_server_state_action": {
+        "name": "Service State Toggle"
+      }
+    },
+    "button": {
+      "openvfd_server_restart": {
+        "name": "Restart Service"
+      }
+    }
+  },
+  "title": "Wgi Openvfd"
 }
