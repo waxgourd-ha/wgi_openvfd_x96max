@@ -3,16 +3,14 @@
     "step": {
       "user": {
         "title": "Openvfd配置",
-        "description": "",
-        "data": {
-        }
+        "description": "确认配置 Wgi Openvfd 集成。",
+        "data": {}
       }
     },
-    "error": {
-    },
+    "error": {},
     "abort": {
       "single_instance_allowed": "只允许单组配置。",
-      "Not found integration config": "未发现集成配置。"
+      "not_found_integration_config": "未发现集成配置。"
     }
   },
   "options": {
@@ -20,16 +18,34 @@
       "init": {
         "title": "Openvfd配置",
         "description": "",
-        "data": {
-        }
+        "data": {}
       }
     },
-    "error": {
-    },
+    "error": {},
     "abort": {
       "not_in_use": "请在 YAML 中配置选项。",
-      "setting success": "配置成功。",
-      "Not found integration config": "未发现集成配置。"
+      "setting_success": "配置成功。",
+      "not_found_integration_config": "未发现集成配置。"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "zone_name": {
+        "name": "时区"
+      }
+    },
+    "switch": {
+      "openvfd_server_control": {
+        "name": "开机OpenVFD启动"
+      },
+      "openvfd_server_state_action": {
+        "name": "服务状态切换"
+      }
+    },
+    "button": {
+      "openvfd_server_restart": {
+        "name": "服务重启"
+      }
     }
   },
   "title": "Wgi Openvfd"

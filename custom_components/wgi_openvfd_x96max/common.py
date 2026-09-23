@@ -282,6 +282,7 @@ async def _create_entity(
         icon=entity_info.get('icon'),
         has_entity_name=True,
         name=entity_info.get('name'),
+        translation_key=entity_info.get('translation_key'),
         unit_of_measurement=entity_info.get('unit_of_measurement'),
     )
 
@@ -319,6 +320,7 @@ class WgiEntity(Entity):
         # 从 entity_description 提取常用属性到 _values
         if "entity_description" in values and values["entity_description"]:
             desc = values["entity_description"]
+            self.entity_description = desc
             if not hasattr(self, '_attr_translation_key') and hasattr(desc, 'translation_key'):
                 self._attr_translation_key = desc.translation_key
             if not hasattr(self, '_attr_entity_category') and hasattr(desc, 'entity_category'):
@@ -373,11 +375,6 @@ class WgiEntity(Entity):
     def icon(self) -> str | None:
         """Return the suggested icon."""
         return self._handle("icon")
-
-    @property
-    def name(self) -> str | None:
-        """Return the name of the entity."""
-        return self._handle("name")
 
     @property
     def original_icon(self) -> str | None:
