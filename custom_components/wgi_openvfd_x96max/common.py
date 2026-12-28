@@ -550,9 +550,10 @@ class EntityManage:
         return is_enable
 
     def openvfd_server_state(self):
-        is_enable = 0
+        # 获取不到服务状态时默认为启用(enable)，避免首次写 config.yaml 时默认写入 disable
+        is_enable = 1
         if self._server_state is not None:
-            is_enable = self._server_state.get('enable',0)
+            is_enable = self._server_state.get('enable', 1)
         return is_enable
 
 

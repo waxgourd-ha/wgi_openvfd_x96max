@@ -153,7 +153,7 @@ class EntityFactory(Generic[T, E]):
                 model=device_entry.model,
                 sw_version=device_entry.sw_version,
                 hw_version=device_entry.hw_version,
-                via_device=device_entry.via_device_id,
+                via_device_id=device_entry.via_device_id,
                 configuration_url=device_entry.configuration_url,
             )
         except Exception as e:

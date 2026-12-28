@@ -3,8 +3,8 @@ from __future__ import annotations
 import logging
 
 
-from homeassistant import config_entries
-from homeassistant.config_entries import ConfigEntry, ConfigFlow,FlowResult
+from homeassistant.config_entries import ConfigEntry, ConfigFlow, FlowResult
+
 
 from homeassistant.core import callback
 
@@ -22,7 +22,6 @@ _LOGGER = logging.getLogger(__name__)
 class MgiConfigFlow(ConfigFlow, domain=DOMAIN):
     """handle a config flow"""
     VERSION = 1
-    CONNECTION_CLASS = config_entries.CONN_CLASS_LOCAL_PUSH
 
     _hassio_discovery: dict[str, Any] | None = None
 
